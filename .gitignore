@@ -1,0 +1,12 @@
+.env
+cuda/.env
+*.out
+*.exe
+*.o
+*.csv
+*.cast
+__pycache__/
+*.pyc
+cuda/archive.zip
+azure/resultados_local.json
+.DS_Store

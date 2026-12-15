@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL2</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root, [data-theme="dark"] {
+            --bg-main: #eef2f5 !important;
+            --bg-surface: #ffffff !important;
+            --bg-sidebar: #2f3640 !important;
+            --border: #dcdde1 !important;
+            --primary: #000000 !important;
+            --primary-hover: #006266 !important;
+            --text-main: #353b48 !important;
+            --text-muted: #7f8fa6 !important;
+        }
+
+        /* 2. Estilo industrial: Quitamos sombras y bordes redondeados para diferenciarlo de la foto */
+        * {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        /* 3. Simplificamos las cajas de estadísticas */
+        .stat-card {
+            background: #f5f6fa !important;
+            border: 1px solid var(--border) !important;
+            border-left: 5px solid var(--primary) !important;
+        }
+
+        /* 4. Simplificamos la tabla */
+        .table-section {
+            border: 2px solid var(--bg-sidebar) !important;
+        }
+        th {
+            background: var(--bg-sidebar) !important;
+            color: white !important;
+            border-bottom: 3px solid var(--primary) !important;
+        }
+
+        /* 5. Ajustes para la barra lateral a la derecha */
+        .sidebar {
+            border-left: 4px solid var(--primary) !important;
+            border-right: none !important;
+            padding-top: 40px !important;
+        }
+
+        /* Ocultar elementos visuales antiguos (puntos de colores) si quedaron en el JS */
+        .dot { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        
+        <main class="main-content">
+            <header class="topbar" style="border-bottom: 2px solid var(--border); padding-bottom: 20px;">
+                <h1 style="color: var(--bg-sidebar); font-size: 24px; text-transform: uppercase;">TABLA DE DATOS CUDA</h1>
+                <p style=" margin-bottom: 20px;"></p>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3 style="font-size: 11px;">Total Registros</h3>
+                        <p id="st-total">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 style="font-size: 11px;">Usuarios Únicos</h3>
+                        <p id="st-users">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 style="font-size: 11px;">Última Sincronización</h3>
+                        <p id="st-time">--:--</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="table-section">
+                <div class="table-controls" style="background: white;">
+                    <input type="text" id="searchInput" placeholder="Filtrar por parámetros o usuario..." oninput="filtrarTabla()" style="border: 1px solid var(--border); background: #f5f6fa;">
+                    <button class="btn-refresh" onclick="cargarDatos()">Actualizar Tabla</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Fase</th>
+                                <th>Parámetros Utilizados</th>
+                                <th>Fecha de Ejecución</th>
+                                <th>Detalles</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaBody">
+                            <tr><td colspan="5" class="loading" style="padding: 40px; text-align: center;">Conectando con la base de datos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="brand" style="justify-content: center; text-align: center; border-bottom: none; padding-bottom: 40px;">
+                <div>
+                    <h2 style="font-size: 22px; letter-spacing: 2px; color: white;">PROYECTO PL2</h2>
+                    <p style="color: var(--primary); font-weight: bold; margin-top: 5px; color: #94a3b8;">Diego Garro y Adrián Arana</p>
+                </div>
+            </div>
+            
+            <nav class="filters" style="padding: 0 30px;">
+                <p class="filter-title" style="color: white; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">MOSTRAR POR:</p>
+                
+                <div class="filter-btn active" onclick="setFase('')" style="margin-top: 15px;"> Todas las fases</div>
+                <div class="filter-btn" onclick="setFase('1')"> Fase 1: Despegues</div>
+                <div class="filter-btn" onclick="setFase('2')"> Fase 2: Llegadas</div>
+                <div class="filter-btn" onclick="setFase('3')"> Fase 3: Max / Min</div>
+                <div class="filter-btn" onclick="setFase('4')"> Fase 4: Histograma</div>
+            </nav>
+        </aside>
+
+        <div class="drawer-overlay" id="drawerOverlay" onclick="cerrarDrawer()"></div>
+        <aside class="drawer" id="detailDrawer">
+            <div class="drawer-header" style="background: var(--bg-sidebar); color: white;">
+                <h2 style="font-size: 16px;">Detalles del Procesamiento</h2>
+                <button class="close-btn" onclick="cerrarDrawer()" style="color: white;">✕</button>
+            </div>
+            <div class="drawer-body" id="drawerBody">
+                </div>
+        </aside>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
